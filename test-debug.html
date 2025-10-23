@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Test & Debug</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: white;
+            padding: 20px;
+        }
+        .test-section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        pre {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 AI Career System - Test & Debug</h1>
+    
+    <div class="test-section">
+        <h2>✅ Quick Tests</h2>
+        <button onclick="testLocalStorage()">Test LocalStorage</button>
+        <button onclick="testFiles()">Test File Structure</button>
+        <button onclick="testData()">View Stored Data</button>
+        <button onclick="clearAll()">Clear All Data</button>
+        <button onclick="createTestData()">Create Test Data</button>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 System Status</h2>
+        <div id="systemStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>👥 Users</h2>
+        <div id="usersData"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 Assessments</h2>
+        <div id="assessmentsData"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Quick Actions</h2>
+        <button onclick="window.location.href='index_standalone.html'">Go to Student Portal</button>
+        <button onclick="window.location.href='admin-dashboard.html'">Go to Admin Dashboard</button>
+    </div>
+
+    <script>
+        // Test LocalStorage
+        function testLocalStorage() {
+            const results = document.getElementById('testResults');
+            try {
+                localStorage.setItem('test', 'working');
+                const test = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                
+                if (test === 'working') {
+                    results.innerHTML = '<p class="success">✅ LocalStorage is working!</p>';
+                } else {
+                    results.innerHTML = '<p class="error">❌ LocalStorage test failed</p>';
+                }
+            } catch (e) {
+                results.innerHTML = '<p class="error">❌ LocalStorage error: ' + e.message + '</p>';
+            }
+        }
+
+        // Test file structure
+        function testFiles() {
+            const results = document.getElementById('testResults');
+            const files = [
+                'index_standalone.html',
+                'admin-dashboard.html',
+                'career-logic.js',
+                'admin-logic.js'
+            ];
+            
+            results.innerHTML = '<h3>Required Files:</h3>';
+            files.forEach(file => {
+                results.innerHTML += `<p>📄 ${file}</p>`;
+            });
+            results.innerHTML += '<p class="success">✅ Make sure all these files are in the same folder</p>';
+        }
+
+        // View stored data
+        function testData() {
+            const results = document.getElementById('testResults');
+            const users = localStorage.getItem('users');
+            const history = localStorage.getItem('assessmentHistory');
+            const admin = localStorage.getItem('adminLoggedIn');
+            const currentUser = localStorage.getItem('currentUser');
+            
+            results.innerHTML = `
+                <h3>Stored Data:</h3>
+                <pre>Users: ${users ? JSON.stringify(JSON.parse(users), null, 2) : 'None'}</pre>
+                <pre>Assessments: ${history ? JSON.stringify(JSON.parse(history), null, 2) : 'None'}</pre>
+                <pre>Admin Logged In: ${admin || 'No'}</pre>
+                <pre>Current User: ${currentUser || 'None'}</pre>
+            `;
+        }
+
+        // Clear all data
+        function clearAll() {
+            if (confirm('Clear ALL data?')) {
+                localStorage.clear();
+                alert('All data cleared!');
+                location.reload();
+            }
+        }
+
+        // Create test data
+        function createTestData() {
+            // Create test user
+            const users = [
+                {
+                    name: 'Test Student',
+                    email: 'test@student.com',
+                    password: 'test123',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Create test assessment
+            const assessments = [
+                {
+                    user: 'test@student.com',
+                    data: {
+                        math: 85,
+                        science: 80,
+                        programming: 90,
+                        networking: 60,
+                        interests: {
+                            ai: true,
+                            web: false,
+                            design: false,
+                            cyber: false,
+                            mobile: false,
+                            cloud: true
+                        },
+                        personality: 'Analytical'
+                    },
+                    result: {
+                        career: 'AI/ML Engineer',
+                        confidence: 87.5,
+                        topCareers: [
+                            { name: 'AI/ML Engineer', probability: 87.5 },
+                            { name: 'Data Scientist', probability: 75.2 },
+                            { name: 'Cloud Engineer', probability: 65.8 }
+                        ],
+                        reasons: ['Strong mathematical skills', 'Excellent programming aptitude']
+                    },
+                    timestamp: new Date().toISOString()
+                }
+            ];
+            localStorage.setItem('assessmentHistory', JSON.stringify(assessments));
+            
+            alert('Test data created!\n\nUser: test@student.com\nPassword: test123');
+            updateStatus();
+        }
+
+        // Update system status
+        function updateStatus() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const history = JSON.parse(localStorage.getItem('assessmentHistory') || '[]');
+            
+            document.getElementById('systemStatus').innerHTML = `
+                <p>👥 Total Users: <strong>${users.length}</strong></p>
+                <p>📋 Total Assessments: <strong>${history.length}</strong></p>
+                <p>🔐 Admin Logged In: <strong>${localStorage.getItem('adminLoggedIn') ? 'Yes' : 'No'}</strong></p>
+            `;
+            
+            // Show users
+            document.getElementById('usersData').innerHTML = users.length > 0 
+                ? '<pre>' + JSON.stringify(users, null, 2) + '</pre>'
+                : '<p class="error">No users registered</p>';
+            
+            // Show assessments
+            document.getElementById('assessmentsData').innerHTML = history.length > 0 
+                ? '<pre>' + JSON.stringify(history, null, 2) + '</pre>'
+                : '<p class="error">No assessments taken</p>';
+        }
+
+        // Auto-update on load
+        window.onload = updateStatus;
+    </script>
+</body>
+</html>

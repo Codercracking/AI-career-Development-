@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2a1f4a 100%);
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent);
+            top: 20%;
+            right: 20%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent);
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+            animation-duration: 22s;
+        }
+
+        .particle:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent);
+            bottom: 30%;
+            right: 15%;
+            animation-delay: 1s;
+            animation-duration: 19s;
+        }
+
+        .particle:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: 3s;
+            animation-duration: 21s;
+        }
+
+        .particle:nth-child(6) {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.3), transparent);
+            top: 30%;
+            right: 30%;
+            animation-delay: 2.5s;
+            animation-duration: 19.5s;
+        }
+
+        .particle:nth-child(7) {
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent);
+            bottom: 40%;
+            left: 40%;
+            animation-delay: 4.5s;
+            animation-duration: 20.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+            25% {
+                transform: translate(100px, -100px) scale(1.1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(-50px, 100px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(150px, 50px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border-radius: 15px;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .animated-icon {
+            animation: pulse 2s infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-robot {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Buttons */
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        /* Form Styles */
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-label {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+
+        .form-check-label {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* Feature cards animation */
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .feature-card:hover .feature-icon {
+            animation: iconSpin 0.6s ease;
+        }
+
+        @keyframes iconSpin {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(360deg) scale(1.2); }
+        }
+
+        /* Career path cards */
+        .career-path-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .career-path-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .career-path-card:hover::before {
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .career-path-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Stat counter animation */
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glowing effect */
+        .glow-on-hover {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glow-on-hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            filter: blur(20px);
+        }
+
+        .glow-on-hover:hover::after {
+            opacity: 0.7;
+        }
+
+        /* Typing animation for headings */
+        .typing-text {
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            animation: typing 3s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: #667eea; }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin: 0 2px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: loadingDots 1.4s infinite both;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes loadingDots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Team member cards */
+        .team-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+            animation: avatarPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.15) rotate(360deg);
+            box-shadow: 0 0 50px rgba(102, 126, 234, 1);
+        }
+
+        /* Contact icons animation */
+        .contact-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+            animation: contactBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes contactBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .contact-icon:hover {
+            animation: contactSpin 0.6s ease;
+            transform: scale(1.3);
+        }
+
+        @keyframes contactSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.3); }
+        }
+
+        .contact-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        /* Social icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            animation: socialFloat 3s ease-in-out infinite;
+        }
+
+        .social-icon:nth-child(1) { animation-delay: 0s; }
+        .social-icon:nth-child(2) { animation-delay: 0.2s; }
+        .social-icon:nth-child(3) { animation-delay: 0.4s; }
+        .social-icon:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes socialFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Info cards animation */
+        .info-card {
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* What We Offer Section */
+        .offer-section {
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .offer-card:hover::before {
+            left: 100%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .offer-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: offerIconFloat 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes offerIconFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            75% {
+                transform: translateY(-5px) rotate(-5deg);
+            }
+        }
+
+        .offer-card:hover .offer-icon {
+            animation: offerIconExcited 0.8s ease;
+        }
+
+        @keyframes offerIconExcited {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(-10deg);
+            }
+            75% {
+                transform: scale(1.15) rotate(5deg);
+            }
+        }
+
+        .offer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .offer-card:hover .offer-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateX(5px);
+        }
+
+        .offer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .offer-card:hover .offer-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .check-icon {
+            color: #10b981;
+            font-size: 1.2rem;
+            animation: checkPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes checkPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .section-title-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .offer-icon {
+                font-size: 2.5rem;
+            }
+            .offer-title {
+                font-size: 1.25rem;
+            }
+            .section-title-large {
+                font-size: 2rem;
+            }
+        }
+
+        /* Results styles */
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            animation: progressAnimation 1s ease;
+        }
+
+        @keyframes progressAnimation {
+            from { width: 0; }
+        }
+
+        .badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Hide sections */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-effect fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="fas fa-brain animated-icon"></i>
+                <span class="gradient-text">AI Career Guide</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <a href="#" onclick="showPage('about')" class="text-white text-decoration-none">
+                    <i class="fas fa-info-circle me-1"></i>About
+                </a>
+                <a href="#" onclick="showPage('team')" class="text-white text-decoration-none">
+                    <i class="fas fa-users me-1"></i>Team
+                </a>
+                <a href="#" onclick="showPage('contact')" class="text-white text-decoration-none">
+                    <i class="fas fa-envelope me-1"></i>Contact
+                </a>
+                <button id="authBtn" class="btn btn-outline-light btn-sm me-2" onclick="showPage('login')">
+                    <i class="fas fa-user me-1"></i>Login
+                </button>
+                <button class="btn btn-gradient btn-sm" onclick="showAdminLogin()">
+                    <i class="fas fa-user-shield me-1"></i>Admin
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page active">
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 text-white fade-in">
+                        <h1 class="display-3 fw-bold mb-4">
+                            Discover Your
+                            <span class="gradient-text d-block typing-text">Perfect Career Path</span>
+                        </h1>
+                        <p class="lead mb-5">
+                            🚀 AI-powered career recommendation system that analyzes your skills, interests, 
+                            and personality to guide you towards your ideal tech career.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap mb-4">
+                            <button onclick="checkAuthAndStart()" class="btn btn-gradient btn-lg glow-on-hover">
+                                <i class="fas fa-rocket me-2"></i>Start Assessment
+                            </button>
+                            <button onclick="showPage('about')" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i>Learn More
+                            </button>
+                        </div>
+                        
+                        <!-- Stats Row -->
+                        <div class="row g-3 mt-4">
+                            <div class="col-4">
+                                <div class="glass-effect p-3 text-center">
+                                    <div class="stat-number">68%</div>
+                                    <small class="text-white-50">Accuracy</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="glass-effect p-3 text-center">
+                                    <div class="stat-number">13</div>
+                                    <small class="text-white-50">Careers</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="glass-effect p-3 text-center">
+                                    <div class="stat-number">21+</div>
+                                    <small class="text-white-50">Courses</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center fade-in">
+                        <i class="fas fa-robot" style="font-size: 15rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: float-robot 3s ease-in-out infinite;"></i>
+                    </div>
+                </div>
+
+                <!-- Features Preview -->
+                <div class="row g-4 mt-5">
+                    <div class="col-12">
+                        <h3 class="text-center text-white mb-4">
+                            <i class="fas fa-star me-2 gradient-text"></i>
+                            Why Choose Our System?
+                        </h3>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-effect p-4 text-center feature-card">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h5 class="text-white">AI-Powered</h5>
+                            <p class="text-white-50 small">Advanced algorithms analyze your profile</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-effect p-4 text-center feature-card">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="text-white">Career Roadmap</h5>
+                            <p class="text-white-50 small">Detailed path with courses & skills</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-effect p-4 text-center feature-card">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h5 class="text-white">Free Courses</h5>
+                            <p class="text-white-50 small">Curated learning resources</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-effect p-4 text-center feature-card">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h5 class="text-white">Fully Responsive</h5>
+                            <p class="text-white-50 small">Works on all devices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Paths Preview -->
+                <div class="row g-4 mt-5">
+                    <div class="col-12">
+                        <h3 class="text-center text-white mb-4">
+                            <i class="fas fa-briefcase me-2 gradient-text"></i>
+                            Explore Career Paths
+                        </h3>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h6 class="text-white mb-0">AI/ML Engineer</h6>
+                            <small class="text-success">40% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h6 class="text-white mb-0">Web Developer</h6>
+                            <small class="text-success">23% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h6 class="text-white mb-0">Data Scientist</h6>
+                            <small class="text-success">31% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h6 class="text-white mb-0">Cyber Security</h6>
+                            <small class="text-success">33% growth</small>
+                        </div>
+                    </div>
+                    <!-- New career paths preview -->
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h6 class="text-white mb-0">DevOps Engineer</h6>
+                            <small class="text-success">42% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <h6 class="text-white mb-0">Blockchain Dev</h6>
+                            <small class="text-success">50% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h6 class="text-white mb-0">UI/UX Designer</h6>
+                            <small class="text-success">25% growth</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-effect p-3 text-center career-path-card">
+                            <div class="feature-icon mb-2">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h6 class="text-white mb-0">Game Developer</h6>
+                            <small class="text-success">28% growth</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LOGIN/REGISTER PAGE -->
+    <div id="loginPage" class="page">
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100 py-5">
+                <div class="col-md-6 col-lg-5">
+                    <div class="glass-effect p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-graduate fa-4x gradient-text mb-3"></i>
+                            <h2 class="text-white fw-bold" id="authTitle">Login</h2>
+                        </div>
+
+                        <div id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                            </div>
+                            <button onclick="login()" class="btn btn-gradient w-100 mb-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                            <div class="text-center">
+                                <a href="#" onclick="toggleAuthMode()" class="text-white-50">
+                                    Don't have an account? <span class="gradient-text fw-bold">Register</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="registerForm" class="hidden">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="registerName" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="registerPassword" class="form-control" placeholder="Create a password" required>
+                            </div>
+                            <button onclick="register()" class="btn btn-gradient w-100 mb-3">
+                                <i class="fas fa-user-plus me-2"></i>Register
+                            </button>
+                            <div class="text-center">
+                                <a href="#" onclick="toggleAuthMode()" class="text-white-50">
+                                    Already have an account? <span class="gradient-text fw-bold">Login</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSESSMENT PAGE -->
+    <div id="assessmentPage" class="page">
+        <div class="container py-5">
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold gradient-text">Career Assessment</h1>
+                        <p class="lead text-white">Complete this assessment to discover your ideal career path</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-effect p-5">
+                        <form id="careerForm" onsubmit="submitAssessment(event)">
+                            <!-- Academic Performance -->
+                            <div class="mb-5">
+                                <h4 class="text-white mb-4">
+                                    <i class="fas fa-book-open me-2 gradient-text"></i>
+                                    Academic Performance
+                                </h4>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Mathematics (0-100)</label>
+                                        <input type="number" id="math" class="form-control" min="0" max="100" value="75" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Science (0-100)</label>
+                                        <input type="number" id="science" class="form-control" min="0" max="100" value="75" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Programming (0-100)</label>
+                                        <input type="number" id="programming" class="form-control" min="0" max="100" value="75" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Networking/IT (0-100)</label>
+                                        <input type="number" id="networking" class="form-control" min="0" max="100" value="75" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interests -->
+                            <div class="mb-5">
+                                <h4 class="text-white mb-4">
+                                    <i class="fas fa-heart me-2 gradient-text"></i>
+                                    Your Interests
+                                </h4>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_ai">
+                                            <label class="form-check-label" for="interest_ai">
+                                                <i class="fas fa-robot me-2"></i>AI & Machine Learning
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_web">
+                                            <label class="form-check-label" for="interest_web">
+                                                <i class="fas fa-code me-2"></i>Web Development
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_design">
+                                            <label class="form-check-label" for="interest_design">
+                                                <i class="fas fa-palette me-2"></i>Design & UI/UX
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_cyber">
+                                            <label class="form-check-label" for="interest_cyber">
+                                                <i class="fas fa-shield-alt me-2"></i>Cyber Security
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_mobile">
+                                            <label class="form-check-label" for="interest_mobile">
+                                                <i class="fas fa-mobile-alt me-2"></i>Mobile Development
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_cloud">
+                                            <label class="form-check-label" for="interest_cloud">
+                                                <i class="fas fa-cloud me-2"></i>Cloud Computing
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!-- New interests -->
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_devops">
+                                            <label class="form-check-label" for="interest_devops">
+                                                <i class="fas fa-cogs me-2"></i>DevOps
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_blockchain">
+                                            <label class="form-check-label" for="interest_blockchain">
+                                                <i class="fas fa-link me-2"></i>Blockchain
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_game">
+                                            <label class="form-check-label" for="interest_game">
+                                                <i class="fas fa-gamepad me-2"></i>Game Development
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_iot">
+                                            <label class="form-check-label" for="interest_iot">
+                                                <i class="fas fa-microchip me-2"></i>IoT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="interest_arvr">
+                                            <label class="form-check-label" for="interest_arvr">
+                                                <i class="fas fa-vr-cardboard me-2"></i>AR/VR
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Personality -->
+                            <div class="mb-5">
+                                <h4 class="text-white mb-4">
+                                    <i class="fas fa-user me-2 gradient-text"></i>
+                                    Personality Type
+                                </h4>
+                                <select class="form-control" id="personality" required>
+                                    <option value="">Select your personality type</option>
+                                    <option value="Analytical">Analytical - Love solving complex problems</option>
+                                    <option value="Creative">Creative - Enjoy designing and creating</option>
+                                    <option value="Practical">Practical - Prefer hands-on work</option>
+                                    <option value="Logical">Logical - Think systematically</option>
+                                </select>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-gradient btn-lg px-5">
+                                    <i class="fas fa-magic me-2"></i>Get Career Recommendation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS PAGE -->
+    <div id="resultsPage" class="page">
+        <div class="container py-5">
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="glass-effect p-5">
+                        <div class="text-center mb-5">
+                            <i class="fas fa-trophy fa-4x gradient-text mb-3"></i>
+                            <h2 class="text-white fw-bold">Your Career Recommendation</h2>
+                        </div>
+
+                        <div id="resultsContent"></div>
+
+                        <div class="text-center mt-5">
+                            <button class="btn btn-gradient btn-lg me-3" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>Print Results
+                            </button>
+                            <button class="btn btn-outline-light btn-lg" onclick="showPage('assessment')">
+                                <i class="fas fa-redo me-2"></i>Take Another Assessment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="aboutPage" class="page">
+        <div class="container py-5">
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="glass-effect p-5 fade-in">
+                        <div class="text-center mb-5">
+                            <i class="fas fa-info-circle fa-4x gradient-text mb-3 animated-icon"></i>
+                            <h2 class="display-4 fw-bold gradient-text mb-4">About AI Career Guide</h2>
+                        </div>
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <div class="glass-effect p-4 info-card">
+                                    <h4 class="text-white mb-3">
+                                        <i class="fas fa-bullseye me-2 gradient-text"></i>
+                                        Our Mission
+                                    </h4>
+                                    <p class="text-white-50">
+                                        To empower students with AI-driven career insights, helping them make informed decisions 
+                                        about their future. We believe every student deserves personalized guidance to discover 
+                                        their ideal career path in the ever-evolving tech industry.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="glass-effect p-4 info-card">
+                                    <h4 class="text-white mb-3">
+                                        <i class="fas fa-eye me-2 gradient-text"></i>
+                                        Our Vision
+                                    </h4>
+                                    <p class="text-white-50">
+                                        To become the leading AI-powered career recommendation platform, transforming how students 
+                                        explore and choose their career paths. We envision a future where technology bridges the 
+                                        gap between education and industry needs.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h4 class="text-white mb-4">
+                                <i class="fas fa-rocket me-2 gradient-text"></i>
+                                What We Offer
+                            </h4>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="offer-card">
+                                        <div class="offer-icon">
+                                            <i class="fas fa-brain"></i>
+                                        </div>
+                                        <h5 class="offer-title">AI-Powered Analysis</h5>
+                                        <p class="offer-description">
+                                            Advanced algorithms analyze your skills, interests, and personality 
+                                            to provide personalized career recommendations tailored just for you.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="offer-card">
+                                        <div class="offer-icon">
+                                            <i class="fas fa-map-marked-alt"></i>
+                                        </div>
+                                        <h5 class="offer-title">Comprehensive Roadmaps</h5>
+                                        <p class="offer-description">
+                                            Detailed career paths with required skills, recommended courses, 
+                                            salary insights, and step-by-step guidance to achieve your goals.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="offer-card">
+                                        <div class="offer-icon">
+                                            <i class="fas fa-book-open"></i>
+                                        </div>
+                                        <h5 class="offer-title">Free Learning Resources</h5>
+                                        <p class="offer-description">
+                                            Curated courses from top platforms like Coursera, Udemy, and more. 
+                                            Access quality education to build your skills effectively.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="offer-card">
+                                        <div class="offer-icon">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <h5 class="offer-title">Industry Insights</h5>
+                                        <p class="offer-description">
+                                            Latest job market trends, growth rates, and salary information 
+                                            to help you make informed career decisions.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h4 class="text-white mb-4">
+                                <i class="fas fa-check-circle me-2 gradient-text"></i>
+                                Key Features
+                            </h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">Personalized Recommendations</h6>
+                                            <p class="text-white-50 small mb-0">Get career suggestions based on your unique profile</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">68% Accuracy Rate</h6>
+                                            <p class="text-white-50 small mb-0">Powered by advanced AI algorithms</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">13 Career Paths</h6>
+                                            <p class="text-white-50 small mb-0">Explore diverse opportunities in tech</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">21+ Course Recommendations</h6>
+                                            <p class="text-white-50 small mb-0">Handpicked resources from top platforms</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">No Cost, No Sign-up Fee</h6>
+                                            <p class="text-white-50 small mb-0">100% free to use, forever</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start glass-effect p-3 rounded">
+                                        <i class="fas fa-check-circle check-icon me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="text-white mb-1">Offline Capable</h6>
+                                            <p class="text-white-50 small mb-0">Works without internet after first load</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="text-white mb-4">
+                                <i class="fas fa-chart-line me-2 gradient-text"></i>
+                                Available Career Paths
+                            </h4>
+                            <div class="row g-2">
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-robot gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">AI/ML Engineer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-code gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Web Developer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-database gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Data Scientist</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-shield-alt gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Cyber Security</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-network-wired gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Network Engineer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-mobile-alt gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Mobile Developer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-cloud gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Cloud Engineer</p>
+                                    </div>
+                                </div>
+                                <!-- New career paths -->
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-cogs gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">DevOps Engineer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-link gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Blockchain Developer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-palette gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">UI/UX Designer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-gamepad gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">Game Developer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-microchip gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">IoT Engineer</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="glass-effect p-3 text-center">
+                                        <i class="fas fa-vr-cardboard gradient-text mb-2" style="font-size: 2rem;"></i>
+                                        <p class="text-white small mb-0">AR/VR Developer</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-5">
+                            <button onclick="showPage('home')" class="btn btn-gradient btn-lg me-2">
+                                <i class="fas fa-home me-2"></i>Back to Home
+                            </button>
+                            <button onclick="showPage('team')" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-users me-2"></i>Meet Our Team
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM PAGE -->
+    <div id="teamPage" class="page">
+        <div class="container py-5">
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="text-center mb-5 fade-in">
+                        <i class="fas fa-users fa-4x gradient-text mb-3 animated-icon"></i>
+                        <h2 class="display-4 fw-bold gradient-text mb-3">Meet Our Team</h2>
+                        <p class="lead text-white-50">The brilliant minds behind AI Career Guide</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <!-- Founder -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-effect p-4 text-center team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie text-white"></i>
+                        </div>
+                        <h4 class="text-white mb-2">Vinayak</h4>
+                        <p class="gradient-text fw-bold mb-3">Founder & CEO</p>
+                        <p class="text-white-50 small mb-3">
+                            Visionary leader with expertise in AI and educational technology. 
+                            Passionate about empowering students through innovative solutions.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Co-Founder & Graphics Designer Lead -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-effect p-4 text-center team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-astronaut text-white"></i>
+                        </div>
+                        <h4 class="text-white mb-2">Shiven</h4>
+                        <p class="gradient-text fw-bold mb-3">Co-Founder & Graphics Designer Lead</p>
+                        <p class="text-white-50 small mb-3">
+                            Creative genius behind our stunning visuals and user experience. 
+                            Combines technical expertise with exceptional design skills.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-dribbble"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Designer Lead -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-effect p-4 text-center team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-palette text-white"></i>
+                        </div>
+                        <h4 class="text-white mb-2">Saumil</h4>
+                        <p class="gradient-text fw-bold mb-3">Designer Lead</p>
+                        <p class="text-white-50 small mb-3">
+                            Master of UI/UX design crafting intuitive and beautiful interfaces. 
+                            Ensures every interaction is smooth and delightful.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-figma"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Handler -->
+                <div class="col-md-6 col-lg-4 offset-lg-2">
+                    <div class="glass-effect p-4 text-center team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-share-alt text-white"></i>
+                        </div>
+                        <h4 class="text-white mb-2">Sachi</h4>
+                        <p class="gradient-text fw-bold mb-3">Social Media Handler</p>
+                        <p class="text-white-50 small mb-3">
+                            Digital marketing expert managing our online presence and community. 
+                            Connects with students and amplifies our mission worldwide.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Handler -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-effect p-4 text-center team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-hashtag text-white"></i>
+                        </div>
+                        <h4 class="text-white mb-2">Preet</h4>
+                        <p class="gradient-text fw-bold mb-3">Social Media Handler</p>
+                        <p class="text-white-50 small mb-3">
+                            Content strategist creating engaging posts and building student community. 
+                            Passionate about spreading career guidance to every corner.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button onclick="showPage('home')" class="btn btn-gradient btn-lg me-2">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </button>
+                <button onclick="showPage('contact')" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-envelope me-2"></i>Contact Us
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contactPage" class="page">
+        <div class="container py-5">
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="text-center mb-5 fade-in">
+                        <i class="fas fa-envelope fa-4x gradient-text mb-3 animated-icon"></i>
+                        <h2 class="display-4 fw-bold gradient-text mb-3">Get In Touch</h2>
+                        <p class="lead text-white-50">We'd love to hear from you! Reach out to us through any of these channels.</p>
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <!-- Email -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="glass-effect p-4 text-center contact-item">
+                                <div class="contact-icon mb-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h5 class="text-white mb-2">Email Us</h5>
+                                <p class="text-white-50 small mb-3">Send us an email anytime</p>
+                                <a href="mailto:campushub13@gmail.com" class="text-decoration-none">
+                                    <div class="badge bg-primary p-2">
+                                        campushub13@gmail.com
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="glass-effect p-4 text-center contact-item">
+                                <div class="contact-icon mb-3">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <h5 class="text-white mb-2">Call Us</h5>
+                                <p class="text-white-50 small mb-3">Mon-Fri from 9AM to 6PM</p>
+                                <a href="tel:+911234567890" class="text-decoration-none">
+                                    <div class="badge bg-success p-2">
+                                        +91 123 456 7890
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="col-md-12 col-lg-4">
+                            <div class="glass-effect p-4 text-center contact-item">
+                                <div class="contact-icon mb-3">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h5 class="text-white mb-2">Visit Us</h5>
+                                <p class="text-white-50 small mb-3">Our office location</p>
+                                <div class="badge bg-info p-2">
+                                    Vadodara, Gujarat, India
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media & Quick Links -->
+                    <div class="glass-effect p-5">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h4 class="text-white mb-4">
+                                    <i class="fas fa-share-alt me-2 gradient-text"></i>
+                                    Follow Us
+                                </h4>
+                                <p class="text-white-50 mb-4">Stay connected with us on social media for latest updates and career tips!</p>
+                                <div class="d-flex gap-3">
+                                    <a href="#" class="social-icon">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="social-icon">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="social-icon">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="social-icon">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="social-icon">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h4 class="text-white mb-4">
+                                    <i class="fas fa-clock me-2 gradient-text"></i>
+                                    Office Hours
+                                </h4>
+                                <div class="text-white-50">
+                                    <p class="mb-2">
+                                        <i class="fas fa-calendar-check me-2 text-success"></i>
+                                        <strong class="text-white">Monday - Friday:</strong> 9:00 AM - 6:00 PM
+                                    </p>
+                                    <p class="mb-2">
+                                        <i class="fas fa-calendar-alt me-2 text-warning"></i>
+                                        <strong class="text-white">Saturday:</strong> 10:00 AM - 4:00 PM
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-calendar-times me-2 text-danger"></i>
+                                        <strong class="text-white">Sunday:</strong> Closed
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+                        <div class="text-center">
+                            <h5 class="text-white mb-3">
+                                <i class="fas fa-question-circle me-2 gradient-text"></i>
+                                Have Questions?
+                            </h5>
+                            <p class="text-white-50 mb-4">
+                                Whether you're a student seeking guidance, an educator interested in partnership, 
+                                or just curious about our platform - we're here to help!
+                            </p>
+                            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                <button onclick="showPage('home')" class="btn btn-gradient">
+                                    <i class="fas fa-home me-2"></i>Back to Home
+                                </button>
+                                <button onclick="checkAuthAndStart()" class="btn btn-outline-light">
+                                    <i class="fas fa-rocket me-2"></i>Start Assessment
+                                </button>
+                                <button onclick="showPage('team')" class="btn btn-outline-light">
+                                    <i class="fas fa-users me-2"></i>Meet the Team
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN PAGE -->
+    <div id="adminLoginPage" class="page">
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100 py-5">
+                <div class="col-md-6 col-lg-5">
+                    <div class="glass-effect p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-shield fa-4x gradient-text mb-3"></i>
+                            <h2 class="text-white fw-bold">Admin Login</h2>
+                            <p class="text-white-50">Access admin dashboard</p>
+                        </div>
+
+                        <div id="adminLoginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" id="adminUsername" class="form-control" placeholder="Enter admin username" value="admin" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="adminPassword" class="form-control" placeholder="Enter password" value="admin123" required>
+                                <small class="text-white-50">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Default - Username: admin, Password: admin123
+                                </small>
+                            </div>
+                            <button onclick="adminLogin()" class="btn btn-gradient w-100 mb-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login as Admin
+                            </button>
+                            <div class="text-center">
+                                <a href="#" onclick="showPage('home')" class="text-white-50">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Home
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="career-logic.js"></script>
+</body>
+</html>
